@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sachinbhangare4020-spb.github.io/sushma-trader/sitemap.xml
+Sitemap: https://sushma-trader-v2.sachinbhangare4020.workers.dev/sitemap.xml

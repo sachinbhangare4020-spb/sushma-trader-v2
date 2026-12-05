@@ -8,7 +8,7 @@ window.SITE = {
   tagline: "Industrial, hardware and FMCG distributor",
 
   // Live website address (end mein / zaroori hai)
-  url: "https://sachinbhangare4020-spb.github.io/sushma-trader/",
+  url: "https://sushma-trader-v2.sachinbhangare4020.workers.dev/",
 
   // Owner (pehle page par photo ke saath dikhta hai). Naam khali = sirf "Owner" likha aayega.
   ownerName: "",
@@ -16,7 +16,7 @@ window.SITE = {
 
   // Backend API (Railway) ka address, e.g. "https://api.sushmatraders.in". Khali = sirf WhatsApp, koi backend nahi.
   // Set karoge to har order/enquiry database mein bhi save hogi (WhatsApp tab bhi khulega).
-  apiUrl: "",
+  apiUrl: "https://sushma-trader-v2-production.up.railway.app",
 
   // WhatsApp number country code ke saath, bina + aur space: "919876543210"
   // Khali chhodoge to customer WhatsApp mein khud contact chunega.
