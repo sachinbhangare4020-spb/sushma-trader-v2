@@ -1,0 +1,43 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: test, POSTGRES_DB: sushma }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+    env:
+      DATABASE_URL: postgres://postgres:test@localhost:5432/sushma
+      REDIS_URL: redis://localhost:6379
+      LOG_LEVEL: warn
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: backend/package-lock.json }
+      - run: npm ci
+        working-directory: backend
+      - run: npm run migrate
+        working-directory: backend
+      - run: npm test
+        working-directory: backend
+  frontend-in-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Generated pages (brands/, sitemap, backend/data) must be committed
+        run: |
+          python3 tools/build.py
+          git diff --exit-code -- frontend backend/data || (echo "Run: python3 tools/build.py and commit the result" && exit 1)
+      - name: JS syntax
+        run: for f in frontend/assets/js/*.js frontend/sw.js frontend/config.js; do node --check "$f"; done

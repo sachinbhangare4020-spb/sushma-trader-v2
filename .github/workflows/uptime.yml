@@ -1,0 +1,26 @@
+name: Uptime check
+# Runs every 10 minutes. If the site or API is down you get a GitHub failure email and (optionally) a Telegram message.
+# Set in GitHub: Settings > Secrets and variables > Actions
+#   Variables: FRONTEND_URL, API_URL        Secrets (optional): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+on:
+  schedule: [{ cron: '*/10 * * * *' }]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke test (retries once to avoid false alarms)
+        id: smoke
+        run: |
+          chmod +x tools/smoke.sh
+          ./tools/smoke.sh "${{ vars.FRONTEND_URL }}" "${{ vars.API_URL }}" | tee out.txt || { sleep 30; ./tools/smoke.sh "${{ vars.FRONTEND_URL }}" "${{ vars.API_URL }}" | tee out.txt; }
+      - name: Telegram alert
+        if: failure()
+        env:
+          T: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          C: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -z "$T" ] && exit 0
+          MSG="SEV-2 CHECK FAILED: sushma site/API. $(grep FAIL out.txt | head -5 | tr '\n' ' ')  Runbook: docs/INCIDENT_RUNBOOK.md"
+          curl -s "https://api.telegram.org/bot$T/sendMessage" --data-urlencode "chat_id=$C" --data-urlencode "text=$MSG" >/dev/null

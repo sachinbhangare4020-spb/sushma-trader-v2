@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact Sushma Traders</title>
+<meta name="description" content="Contact Sushma Traders for wholesale rates, stock and delivery. Send your enquiry on WhatsApp.">
+<link rel="canonical" href="https://sachinbhangare4020-spb.github.io/sushma-trader/contact.html">
+<meta name="theme-color" content="#0F5C63">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="hdr" data-simple></header>
+<main class="wrap page">
+<div data-l="en"><h1>Contact us</h1><p class="lead">Ask for rates, stock or delivery. The fastest way is WhatsApp.</p></div>
+<div data-l="hi"><h1>संपर्क करें</h1><p class="lead">रेट, स्टॉक या डिलीवरी पूछें। सबसे तेज़ तरीका WhatsApp है।</p></div>
+<div class="cbox" id="cbox"></div>
+<p id="cnone" hidden data-i18n="contact_none"></p>
+<form class="cf" id="cf">
+ <label class="sr" for="cn" data-i18n="cf_name">Your name</label>
+ <input id="cn" data-i18n-ph="cf_name" placeholder="Your name" autocomplete="name" required>
+ <label class="sr" for="cm" data-i18n="cf_msg">Your message</label>
+ <textarea id="cm" rows="4" data-i18n-ph="cf_msg" placeholder="Your message" required></textarea>
+ <button type="submit" data-i18n="cf_send">Send on WhatsApp</button>
+</form>
+</main>
+<footer id="foot"></footer>
+<script src="config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/shell.js"></script>
+<script>
+(function(){
+ var S=window.SITE||{}, t=I18N.t, box=document.getElementById('cbox'), n=String(S.whatsapp||'').replace(/\D/g,'');
+ var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ function draw(){
+  var r='';
+  if(S.phone) r+='<div><strong>'+t('c_phone')+'</strong><a href="tel:'+esc(S.phone.replace(/[^\d+]/g,''))+'">'+esc(S.phone)+'</a></div>';
+  if(n) r+='<div><strong>'+t('c_wa')+'</strong><a href="https://wa.me/'+n+'" target="_blank" rel="noopener">+'+n+'</a></div>';
+  if(S.email) r+='<div><strong>'+t('c_email')+'</strong><a href="mailto:'+esc(S.email)+'">'+esc(S.email)+'</a></div>';
+  if(S.address) r+='<div><strong>'+t('c_addr')+'</strong><span>'+esc(S.address)+(S.mapUrl?' · <a href="'+esc(S.mapUrl)+'" target="_blank" rel="noopener">'+t('c_map')+'</a>':'')+'</span></div>';
+  if(S.hours) r+='<div><strong>'+t('c_hours')+'</strong><span>'+esc(S.hours)+'</span></div>';
+  if(S.gstin) r+='<div><strong>'+t('c_gstin')+'</strong><span>'+esc(S.gstin)+'</span></div>';
+  box.innerHTML=r; box.hidden=!r; document.getElementById('cnone').hidden=!!r;
+ }
+ draw(); document.addEventListener('langchange',draw);
+ document.getElementById('cf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var tx='Hello '+(S.name||'')+', I am '+document.getElementById('cn').value.trim()+'.\n'+document.getElementById('cm').value.trim();
+  if(S.apiUrl){try{fetch(S.apiUrl.replace(/\/$/,'')+'/api/enquiries',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:document.getElementById('cn').value,message:document.getElementById('cm').value}),keepalive:true}).catch(function(){});}catch(x){}}
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent(tx),'_blank','noopener');
+ });
+})();
+</script>
+</body>
+</html>

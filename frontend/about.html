@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About Sushma Traders | Industrial, hardware and FMCG distributor</title>
+<meta name="description" content="Sushma Traders is a distributor of industrial, hardware and FMCG brands: Fogg, Himalaya, Mamaearth, The Derma Co, BBlunt, Paree, Drools, Doctor, ABRO and CUMI.">
+<link rel="canonical" href="https://sachinbhangare4020-spb.github.io/sushma-trader/about.html">
+<meta name="theme-color" content="#0F5C63">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="hdr" data-simple></header>
+<main class="wrap page">
+<figure class="about-owner" id="aboutOwner">
+ <picture>
+  <source type="image/webp" srcset="assets/owner/owner-480.webp 480w, assets/owner/owner-800.webp 800w" sizes="200px">
+  <img src="assets/owner/owner-480.jpg" width="480" height="525" alt="Owner of Sushma Traders" loading="lazy" decoding="async">
+ </picture>
+</figure>
+<div data-l="en">
+<h1>About Sushma Traders</h1>
+<p class="lead">Sushma Traders is a distributor of industrial, hardware and FMCG products. We supply shops, workshops and businesses with trusted brands in one order.</p>
+<h2>What we supply</h2>
+<ul>
+ <li>Personal care and fragrance: Fogg (Vini), Himalaya, Mamaearth, The Derma Co, BBlunt, Paree</li>
+ <li>Home care: Doctor soaps and detergents</li>
+ <li>Pet food and care: Drools</li>
+ <li>Car care, tapes and hardware: ABRO</li>
+ <li>Abrasives and tools: CUMI (Jawan, Ajax, Tezz, Concord, Shine Line)</li>
+</ul>
+<h2>How ordering works</h2>
+<ol>
+ <li>Open the catalogue, choose a brand and pick pack sizes.</li>
+ <li>Add items to your list. The GST breakdown is shown for you.</li>
+ <li>Enter your details and send the list on WhatsApp.</li>
+ <li>We confirm the final trade rate, stock and delivery with you.</li>
+</ol>
+<a class="cta" href="./">Open the catalogue</a>
+</div>
+<div data-l="hi">
+<h1>सुषमा ट्रेडर्स के बारे में</h1>
+<p class="lead">सुषमा ट्रेडर्स इंडस्ट्रियल, हार्डवेयर और FMCG प्रोडक्ट्स की डिस्ट्रीब्यूटर है। हम दुकानों, वर्कशॉप और व्यवसायों को भरोसेमंद ब्रांड एक ही ऑर्डर में उपलब्ध कराते हैं।</p>
+<h2>हम क्या सप्लाई करते हैं</h2>
+<ul>
+ <li>पर्सनल केयर और ख़ुशबू: Fogg (Vini), Himalaya, Mamaearth, The Derma Co, BBlunt, Paree</li>
+ <li>होम केयर: Doctor साबुन और डिटर्जेंट</li>
+ <li>पेट फ़ूड और केयर: Drools</li>
+ <li>कार केयर, टेप और हार्डवेयर: ABRO</li>
+ <li>एब्रेसिव और टूल्स: CUMI (Jawan, Ajax, Tezz, Concord, Shine Line)</li>
+</ul>
+<h2>ऑर्डर कैसे करें</h2>
+<ol>
+ <li>कैटलॉग खोलें, ब्रांड चुनें और पैक साइज़ चुनें।</li>
+ <li>आइटम लिस्ट में जोड़ें। GST का बँटवारा आपको दिखेगा।</li>
+ <li>अपनी जानकारी भरें और लिस्ट WhatsApp पर भेजें।</li>
+ <li>हम अंतिम ट्रेड रेट, स्टॉक और डिलीवरी आपसे कन्फ़र्म करेंगे।</li>
+</ol>
+<a class="cta" href="./">कैटलॉग खोलें</a>
+</div>
+<h2 data-i18n="brands">Brands</h2>
+<div class="bgrid" id="bg"></div>
+</main>
+<footer id="foot"></footer>
+<script src="config.js"></script>
+<script>
+(function(){var S=window.SITE||{},b=document.getElementById('aboutOwner');if(S.showOwner===false){b.hidden=true;return}
+var n=document.getElementById('aoName');if(n){n.textContent=S.ownerName||'';n.hidden=!S.ownerName;}})();
+</script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/shell.js"></script>
+<script>
+fetch('products.json').then(function(r){return r.json()}).then(function(d){
+ document.getElementById('bg').innerHTML=d.brands.map(function(b){
+  return '<a style="--c:'+b.color+'" href="brands/'+b.id+'.html">'+b.name+'<small>'+(b.tag||'')+'</small></a>';}).join('');
+}).catch(function(){});
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Cloudflare Pages reads this file. It sets security headers and browser/edge caching.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# product photos never change name, so cache for a year
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/icons/*
+  Cache-Control: public, max-age=2592000
+# code files: revalidate every hour
+/assets/*
+  Cache-Control: public, max-age=3600, must-revalidate
+# price list: 5 minutes at the edge, so a price change shows quickly
+/products.json
+  Cache-Control: public, max-age=300, must-revalidate
+# these must always be fresh
+/sw.js
+  Cache-Control: no-cache
+/config.js
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
